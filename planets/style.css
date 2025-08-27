@@ -1,0 +1,111 @@
+:root {
+  --center-x: 50vw;
+  --center-y: 75vh; /* sun lowered */
+  --sun-size: 120px;
+  --label-size: 14px;
+}
+
+/* ===== Reset & Base ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: radial-gradient(ellipse at center, #0b1020 0%, #05070f 55%, #03040a 100%);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ===== Space Container ===== */
+.space { position: relative; width: 100vw; height: 100vh; }
+
+/* ===== Sun ===== */
+.sun {
+  position: absolute;
+  left: var(--center-x);
+  top: var(--center-y);
+  width: var(--sun-size);
+  height: var(--sun-size);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff7b1 0%, #ffd05a 35%, #ff9f1a 60%, #c55a00 100%);
+  box-shadow: 0 0 30px 10px rgba(255,180,40,.4), 0 0 80px 20px rgba(255,160,40,.25);
+  z-index: 10;
+}
+
+/* ===== Orbits ===== */
+.orbit {
+  position: absolute;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  left: calc(var(--center-x) - var(--r));
+  top: calc(var(--center-y) - var(--r));
+  border: 1px dashed rgba(255,255,255,.2);
+  border-radius: 50%;
+  animation: spin var(--period) linear infinite;
+}
+
+/* Sun ring (no spin) */
+.sun-ring {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Planets ===== */
+.planet-img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+/* Counter-rotate so planet images stay upright */
+.orbit img {
+  animation: counter-spin calc(var(--period) * 1s) linear infinite reverse;
+}
+
+/* ===== Stationary Planet Names (clickable) ===== */
+.planet-names {
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  pointer-events: none; /* clicks pass through except links */
+}
+
+.planet-names a {
+  position: absolute;
+  color: #ffd05a;
+  font-size: var(--label-size);
+  text-decoration: none;
+  pointer-events: auto; /* links clickable */
+  font-weight: bold;
+}
+
+/* Sun and planets names positioned along radii */
+.planet-names a:nth-child(1) { top: calc(var(--center-y) - 70px); left: 50%; transform: translateX(-50%); } /* Sun */
+.planet-names a:nth-child(2) { top: calc(var(--center-y) - 100px); left: 50%; transform: translateX(-50%); } /* Mercury */
+.planet-names a:nth-child(3) { top: calc(var(--center-y) - 140px); left: 50%; transform: translateX(-50%); } /* Venus */
+.planet-names a:nth-child(4) { top: calc(var(--center-y) - 185px); left: 50%; transform: translateX(-50%); } /* Earth */
+.planet-names a:nth-child(5) { top: calc(var(--center-y) - 225px); left: 50%; transform: translateX(-50%); } /* Mars */
+.planet-names a:nth-child(6) { top: calc(var(--center-y) - 280px); left: 50%; transform: translateX(-50%); } /* Jupiter */
+.planet-names a:nth-child(7) { top: calc(var(--center-y) - 340px); left: 50%; transform: translateX(-50%); } /* Saturn */
+.planet-names a:nth-child(8) { top: calc(var(--center-y) - 400px); left: 50%; transform: translateX(-50%); } /* Uranus */
+.planet-names a:nth-child(9) { top: calc(var(--center-y) - 460px); left: 50%; transform: translateX(-50%); } /* Neptune */
+
+/* ===== Animations ===== */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes counter-spin { to { transform: rotate(-360deg); } }
+
+/* ===== Responsiveness ===== */
+@media (max-width: 768px) {
+  :root { --sun-size: 90px; --label-size: 12px; }
+  .space { transform: scale(.9); transform-origin: center; }
+}
+
+@media (max-width: 420px) {
+  :root { --sun-size: 72px; --label-size: 10px; }
+  .space { transform: scale(.8); transform-origin: center; }
+}

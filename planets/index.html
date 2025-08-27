@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="space">
+
+    <!-- Sun -->
+    <div class="sun" aria-label="Sun"></div>
+
+    <!-- Orbits -->
+    <div class="orbit sun-ring" style="--r:60px; --period:0s;"></div> <!-- Sun's ring -->
+    <div class="orbit" style="--r:90px; --period:6s;"><img src="images/mercury.png" alt="Mercury" class="planet-img"></div>
+    <div class="orbit" style="--r:130px; --period:10s;"><img src="images/venus.png" alt="Venus" class="planet-img"></div>
+    <div class="orbit" style="--r:175px; --period:14s;"><img src="images/earth.png" alt="Earth" class="planet-img"></div>
+    <div class="orbit" style="--r:215px; --period:18s;"><img src="images/mars.png" alt="Mars" class="planet-img"></div>
+    <div class="orbit" style="--r:270px; --period:30s;"><img src="images/jupiter.png" alt="Jupiter" class="planet-img"></div>
+    <div class="orbit" style="--r:330px; --period:36s;"><img src="images/saturn.png" alt="Saturn" class="planet-img"></div>
+    <div class="orbit" style="--r:385px; --period:42s;"><img src="images/uranus.png" alt="Uranus" class="planet-img"></div>
+    <div class="orbit" style="--r:440px; --period:50s;"><img src="images/neptune.png" alt="Neptune" class="planet-img"></div>
+
+    <!-- Fixed clickable planet names -->
+    <div class="planet-names">
+      <a href="sun.html">Sun</a>
+      <a href="mercury.html">Mercury</a>
+      <a href="venus.html">Venus</a>
+      <a href="earth.html">Earth</a>
+      <a href="mars.html">Mars</a>
+      <a href="jupiter.html">Jupiter</a>
+      <a href="saturn.html">Saturn</a>
+      <a href="uranus.html">Uranus</a>
+      <a href="neptune.html">Neptune</a>
+    </div>
+
+  </main>
+</body>
+</html>
